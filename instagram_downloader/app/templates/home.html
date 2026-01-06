@@ -1,0 +1,32 @@
+<!-- app/templates/home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+    <h1>Instagram Downloader</h1>
+    <form method="POST">
+        <label for="username">Instagram Username:</label>
+        <input type="text" name="username" id="username" required>
+        <br><br>
+
+        <label for="content_type">Content Type:</label>
+        <select name="content_type" id="content_type">
+            <option value="profile">Profile</option>
+            <option value="posts">Posts</option>
+            <option value="reels">Reels</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Download</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
